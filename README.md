@@ -56,7 +56,7 @@ This project simulates how real-world SOC (Security Operations Center) systems m
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/advanced-mini-siem.git
+git clone https://github.com/barmandb/advanced-mini-siem.git
 
 # Navigate into project
 cd advanced-mini-siem
