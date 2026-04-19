@@ -1,0 +1,121 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1d4ed8, #0f172a);
+    color: white;
+    padding: 30px;
+}
+
+.container { max-width: 700px; margin: 0 auto; }
+.container.wide { max-width: 1100px; }
+
+.card {
+    background: rgba(15, 23, 42, 0.92);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+h1, h2 { margin-top: 0; }
+.subtitle { color: #cbd5e1; margin-bottom: 20px; }
+
+input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+    margin-bottom: 15px;
+}
+
+button, .button-row a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+button:hover, .button-row a:hover { background: #1d4ed8; }
+
+.note { margin-top: 15px; color: #93c5fd; font-size: 14px; }
+
+.error-box, .empty-box {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.error-box {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.empty-box {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+.summary-grid, .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.high-card { border: 1px solid rgba(239, 68, 68, 0.35); }
+.medium-card { border: 1px solid rgba(234, 179, 8, 0.35); }
+
+.big-number {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.alerts-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.alert-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.alert-card.high { border-left: 6px solid #ef4444; }
+.alert-card.medium { border-left: 6px solid #eab308; }
+
+.badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.1);
+}
+
+.chart-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}

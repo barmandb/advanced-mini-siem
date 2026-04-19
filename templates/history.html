@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container wide">
+        <div class="card">
+            <h1>Scan History</h1>
+            <p class="subtitle">Previously analyzed log summaries</p>
+
+            {% if history %}
+                <div class="history-grid">
+                    {% for item in history %}
+                        <div class="summary-card">
+                            <h3>{{ item.filename }}</h3>
+                            <p><strong>Time:</strong> {{ item.timestamp }}</p>
+                            <p>Total Lines: {{ item.summary.total_lines }}</p>
+                            <p>Failed Logins: {{ item.summary.failed_logins }}</p>
+                            <p>404 Events: {{ item.summary.not_found_count }}</p>
+                            <p>SQLi Patterns: {{ item.summary.sqli_attempts }}</p>
+                            <p>Tool Signatures: {{ item.summary.suspicious_agents }}</p>
+                            <p>Total Alerts: {{ item.summary.total_alerts }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-box">No history found yet.</div>
+            {% endif %}
+
+            <div class="button-row">
+                <a href="/">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIEM Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container wide">
+        <div class="card">
+            <h1>Analysis Results</h1>
+            <p class="subtitle">File analyzed: <strong>{{ filename }}</strong></p>
+
+            <div class="summary-grid">
+                <div class="summary-card"><h3>Total Log Lines</h3><div class="big-number">{{ results.total_lines }}</div></div>
+                <div class="summary-card"><h3>Failed Logins</h3><div class="big-number">{{ results.failed_logins }}</div></div>
+                <div class="summary-card"><h3>404 Events</h3><div class="big-number">{{ results.not_found_count }}</div></div>
+                <div class="summary-card"><h3>SQLi Patterns</h3><div class="big-number">{{ results.sqli_attempts }}</div></div>
+                <div class="summary-card"><h3>Tool Signatures</h3><div class="big-number">{{ results.suspicious_agents }}</div></div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card high-card"><h3>High Alerts</h3><div class="big-number">{{ results.high_alerts }}</div></div>
+                <div class="summary-card medium-card"><h3>Medium Alerts</h3><div class="big-number">{{ results.medium_alerts }}</div></div>
+                <div class="summary-card"><h3>Total Alerts</h3><div class="big-number">{{ results.alerts|length }}</div></div>
+            </div>
+
+            <div class="chart-box">
+                <h2>Severity Overview</h2>
+                <canvas id="alertChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h2>Event Timeline</h2>
+                <canvas id="timelineChart"></canvas>
+            </div>
+
+            <div class="button-row">
+                <a href="/">Analyze Another File</a>
+                <a href="/download/json">Download JSON Report</a>
+                <a href="/download/csv">Download CSV Report</a>
+                <a href="/history">View History</a>
+            </div>
+
+            <h2>Alerts</h2>
+            {% if results.alerts %}
+                <div class="alerts-grid">
+                    {% for alert in results.alerts %}
+                        <div class="alert-card {{ alert.severity.lower() }}">
+                            <div class="badge">{{ alert.severity }}</div>
+                            <h3>{{ alert.type }}</h3>
+                            <p><strong>IP:</strong> {{ alert.ip }}</p>
+                            <p>{{ alert.message }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-box">No suspicious alerts detected.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('alertChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['High', 'Medium', 'Low'],
+                datasets: [{
+                    data: [{{ results.high_alerts }}, {{ results.medium_alerts }}, {{ results.low_alerts }}]
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'line',
+            data: {
+                labels: {{ results.timeline_labels|tojson }},
+                datasets: [{
+                    label: 'Events',
+                    data: {{ results.timeline_values|tojson }},
+                    tension: 0.3
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+    {
+        "timestamp": "2026-04-19 14:37:53",
+        "filename": "sample.log",
+        "summary": {
+            "total_lines": 19,
+            "failed_logins": 2,
+            "not_found_count": 0,
+            "sqli_attempts": 2,
+            "suspicious_agents": 0,
+            "total_alerts": 1,
+            "high_alerts": 1,
+            "medium_alerts": 0,
+            "low_alerts": 0
+        }
+    },
+    {
+        "timestamp": "2026-04-19 14:36:55",
+        "filename": "sample.log",
+        "summary": {
+            "total_lines": 19,
+            "failed_logins": 2,
+            "not_found_count": 0,
+            "sqli_attempts": 2,
+            "suspicious_agents": 0,
+            "total_alerts": 1,
+            "high_alerts": 1,
+            "medium_alerts": 0,
+            "low_alerts": 0
+        }
+    },
+    {
+        "timestamp": "2026-04-19 14:30:51",
+        "filename": "sample.log",
+        "summary": {
+            "total_lines": 19,
+            "failed_logins": 2,
+            "not_found_count": 0,
+            "sqli_attempts": 2,
+            "suspicious_agents": 0,
+            "total_alerts": 1,
+            "high_alerts": 1,
+            "medium_alerts": 0,
+            "low_alerts": 0
+        }
+    }
+]

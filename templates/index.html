@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Mini SIEM Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Advanced Mini SIEM Dashboard</h1>
+            <p class="subtitle">Upload a log file to detect suspicious activity and generate alerts.</p>
+
+            {% if error %}
+                <div class="error-box">{{ error }}</div>
+            {% endif %}
+
+            <form action="/analyze" method="post" enctype="multipart/form-data">
+                <input type="file" name="logfile" required>
+                <button type="submit">Analyze Log File</button>
+            </form>
+
+            <div class="button-row">
+                <a href="/history">View Scan History</a>
+            </div>
+
+            <div class="note">
+                Use sample or authorized logs for educational analysis.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
