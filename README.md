@@ -46,7 +46,8 @@ This project simulates how real-world SOC (Security Operations Center) systems m
 
 ![Results](screenshots/results.png)
 
-![Results](screenshots/results (2).png)
+![Results].<img width="1365" height="767" alt="results (2)" src="https://github.com/user-attachments/assets/441de865-7c43-463d-a83e-dc57296bb5aa" />
+
 
 
 ---
